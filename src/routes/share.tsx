@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
-import { Screen, primaryButton } from "@/components/Screen";
+import { Screen, iconButton, primaryButton } from "@/components/Screen";
 import { artistPhoto } from "@/lib/artist-photos";
 import { getArtist, type Artist } from "@/lib/artists";
 import { deliverFile } from "@/lib/deliver-file";
@@ -59,47 +59,44 @@ async function drawCard(
   ctx.fillStyle = token("--background");
   ctx.fillRect(0, 0, W, H);
 
-  const glow = ctx.createRadialGradient(240, 0, 0, 240, 0, 720);
-  glow.addColorStop(0, token("--rose-soft"));
-  glow.addColorStop(1, token("--background"));
-  ctx.fillStyle = glow;
+  const light = ctx.createRadialGradient(W / 2, -120, 0, W / 2, -120, 760);
+  light.addColorStop(0, token("--tint"));
+  light.addColorStop(1, token("--background"));
+  ctx.fillStyle = light;
   ctx.fillRect(0, 0, W, H);
 
-  // Monogram
-  const hue = artist?.hue ?? 20;
-  const cx = 290;
-  const cy = 310;
-  ctx.strokeStyle = token("--rose");
-  ctx.globalAlpha = 0.35;
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.arc(cx, cy, 196, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.globalAlpha = 1;
-  ctx.fillStyle = `oklch(0.93 0.03 ${hue})`;
-  ctx.beginPath();
-  ctx.arc(cx, cy, 160, 0, Math.PI * 2);
-  ctx.fill();
+  // Portrait: a soft rounded square, like the tiles in the app.
+  const hue = artist?.hue ?? 278;
+  const side = 360;
+  const px = 96;
+  const py = 132;
   const name = artist ? artistName(artist, lang) : null;
   const photo = artist ? await loadImage(artistPhoto(artist.id)) : null;
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(px, py, side, side, 84);
+  ctx.clip();
+  ctx.fillStyle = `oklch(0.31 0.035 ${hue})`;
+  ctx.fillRect(px, py, side, side);
   if (photo) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(cx, cy, 160, 0, Math.PI * 2);
-    ctx.clip();
-    ctx.drawImage(photo, cx - 160, cy - 160, 320, 320);
-    ctx.restore();
+    ctx.drawImage(photo, px, py, side, side);
   } else {
-    ctx.fillStyle = `oklch(0.4 0.07 ${hue})`;
+    ctx.fillStyle = `oklch(0.86 0.05 ${hue})`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.font = `300 150px ${display}`;
-    ctx.fillText(name ? name.charAt(0) : "F", cx, cy + 8);
+    ctx.font = `300 160px ${display}`;
+    ctx.fillText(name ? name.charAt(0) : "F", px + side / 2, py + side / 2 + 8);
   }
+  ctx.restore();
+  ctx.strokeStyle = token("--border");
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(px, py, side, side, 84);
+  ctx.stroke();
 
   // Text
   const rtl = t.dir === "rtl";
-  const edge = rtl ? W - 96 : 544;
+  const edge = rtl ? W - 96 : 540;
   ctx.direction = t.dir;
   ctx.textAlign = rtl ? "right" : "left";
   ctx.textBaseline = "alphabetic";
@@ -117,7 +114,7 @@ async function drawCard(
   }
   ctx.fillText(title, edge, 356);
 
-  ctx.fillStyle = token("--rose");
+  ctx.fillStyle = token("--halo");
   ctx.fillRect(rtl ? edge - 56 : edge, 412, 56, 3);
 
   ctx.fillStyle = token("--muted-foreground");
@@ -128,8 +125,8 @@ async function drawCard(
   ctx.direction = "ltr";
   ctx.textAlign = "left";
   ctx.fillStyle = token("--foreground");
-  ctx.font = `600 44px ${display}`;
-  ctx.fillText("Fanly", 96, H - 72);
+  ctx.font = `600 40px ${display}`;
+  ctx.fillText("Fanly", 96, H - 64);
 }
 
 function ShareCard() {
@@ -155,18 +152,18 @@ function ShareCard() {
 
   return (
     <Screen>
-      <header className="flex items-center px-2 pt-safe">
+      <header className="flex items-center px-4 pt-safe">
         <Link
           to="/chats"
           aria-label={t.backToChats}
-          className="inline-flex size-10 items-center justify-center rounded-full text-foreground/70 transition active:bg-muted"
+          className={iconButton}
         >
-          <ChevronRight className="size-6 ltr:rotate-180" strokeWidth={1.75} />
+          <ChevronRight className="size-5 ltr:rotate-180" strokeWidth={1.75} />
         </Link>
       </header>
 
       <main className="flex-1 px-6 pt-6">
-        <h1 className="font-display text-[1.625rem] font-medium leading-snug">{t.shareCard}</h1>
+        <h1 className="font-display text-[1.75rem] font-medium leading-snug tracking-tight">{t.shareCard}</h1>
         <p className="mt-1 text-sm text-muted-foreground">{t.shareHint}</p>
 
         <canvas
@@ -175,7 +172,7 @@ function ShareCard() {
           height={H}
           role="img"
           aria-label={t.shareCanvasLabel}
-          className="mt-7 aspect-[16/9] w-full rounded-2xl border shadow-soft"
+          className="mt-7 aspect-[16/9] w-full rounded-3xl border shadow-soft"
         />
       </main>
 

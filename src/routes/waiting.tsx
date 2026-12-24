@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Monogram } from "@/components/Monogram";
-import { Screen } from "@/components/Screen";
+import { Screen, quietButton } from "@/components/Screen";
 import { getArtist } from "@/lib/artists";
 import { startChat, useFanly } from "@/lib/fanly-store";
 import { artistName, useT } from "@/lib/i18n";
@@ -70,29 +70,36 @@ function Waiting() {
   }
 
   return (
-    <div className="glow">
       <Screen className="px-7 pt-safe pb-safe">
         <main className="flex flex-1 flex-col items-center justify-center text-center">
           <div className="relative flex size-64 items-center justify-center">
-            <span className="animate-ripple absolute inset-0 rounded-full border border-rose" />
-            <span className="animate-ripple absolute inset-0 rounded-full border border-rose [animation-delay:1.6s]" />
-            {artist ? <Monogram artist={artist} className="size-24 text-4xl shadow-soft" /> : null}
+            <span className="absolute inset-6 rounded-full border border-border/70" />
+            <span className="absolute inset-14 rounded-full border border-border" />
+            <span className="animate-ripple absolute inset-0 rounded-full border border-halo" />
+            <span className="animate-ripple absolute inset-0 rounded-full border border-halo [animation-delay:1.6s]" />
+            {artist ? (
+              <Monogram
+                artist={artist}
+                priority
+                className="size-28 text-4xl shadow-soft ring-4 ring-background"
+              />
+            ) : null}
           </div>
 
           <p
             dir="ltr"
             role="timer"
             aria-label={t.waitingTime}
-            className="mt-2 text-5xl font-light tabular-nums tracking-tight"
+            className="mt-4 font-display text-[2.75rem] font-light tabular-nums tracking-tight text-foreground/90"
           >
             {mm}:{ss}
           </p>
 
-          <p className="mt-5 min-h-14 max-w-[18rem] font-display text-lg leading-relaxed text-foreground/85">
+          <p className="mt-6 min-h-14 max-w-[18rem] text-base leading-relaxed text-foreground/85">
             {lineIndex === null ? null : t.waitingLines[lineIndex]}
           </p>
 
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-3 rounded-full bg-card px-4 py-1.5 text-xs text-muted-foreground empty:hidden">
             {wide && extraNames.length > 0
               ? t.searchIncludes([name, ...extraNames].join(t.listSeparator))
               : name
@@ -107,14 +114,14 @@ function Waiting() {
               type="button"
               onClick={widen}
               disabled={wide}
-              className="inline-flex h-12 items-center justify-center rounded-full border bg-card px-7 text-sm font-medium transition active:scale-[0.98] disabled:opacity-50"
+              className={quietButton}
             >
               {t.widen}
             </button>
           ) : (
             <Link
               to="/pick"
-              className="inline-flex h-12 items-center justify-center rounded-full border bg-card px-7 text-sm font-medium transition active:scale-[0.98]"
+              className={quietButton}
             >
               {t.widen}
             </Link>
@@ -127,6 +134,5 @@ function Waiting() {
           </Link>
         </div>
       </Screen>
-    </div>
   );
 }

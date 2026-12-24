@@ -4,7 +4,16 @@ import { artistPhoto } from "@/lib/artist-photos";
 import { artistName, useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-export function Monogram({ artist, className }: { artist: Artist; className?: string }) {
+export function Monogram({
+  artist,
+  className,
+  priority = false,
+}: {
+  artist: Artist;
+  className?: string;
+  /** True for the one portrait a screen leads with. */
+  priority?: boolean;
+}) {
   const { lang } = useT();
   const photo = artistPhoto(artist.id);
   return (
@@ -17,7 +26,14 @@ export function Monogram({ artist, className }: { artist: Artist; className?: st
       )}
     >
       {photo ? (
-        <img src={photo} alt="" width={320} height={320} className="size-full object-cover" />
+        <img
+          src={photo}
+          alt=""
+          width={320}
+          height={320}
+          {...(priority ? { fetchPriority: "high" as const } : {})}
+          className="size-full object-cover"
+        />
       ) : (
         <span>{artistName(artist, lang).charAt(0)}</span>
       )}

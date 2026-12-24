@@ -17,8 +17,12 @@ export function Wordmark({ className }: { className?: string }) {
     <Link
       to="/"
       dir="ltr"
-      className={cn("font-display text-xl font-semibold tracking-tight text-foreground", className)}
+      className={cn(
+        "inline-flex items-center gap-2 font-display text-lg font-semibold tracking-tight text-foreground",
+        className,
+      )}
     >
+      <span aria-hidden="true" className="size-2 rounded-full bg-primary" />
       Fanly
     </Link>
   );
@@ -33,7 +37,10 @@ export function LangToggle({ className }: { className?: string }) {
       type="button"
       lang={next}
       onClick={() => setLang(next)}
-      className={cn("py-2 text-sm text-muted-foreground transition active:opacity-60", className)}
+      className={cn(
+        "inline-flex h-9 items-center rounded-full border px-3.5 text-xs text-muted-foreground transition active:bg-card",
+        className,
+      )}
     >
       {t.switchTo}
     </button>
@@ -41,4 +48,11 @@ export function LangToggle({ className }: { className?: string }) {
 }
 
 export const primaryButton =
-  "inline-flex h-14 w-full items-center justify-center rounded-full bg-primary px-6 text-base font-medium text-primary-foreground shadow-soft transition active:scale-[0.98] disabled:opacity-35 disabled:shadow-none disabled:active:scale-100";
+  "inline-flex h-14 w-full items-center justify-center rounded-full bg-primary px-6 text-base font-medium text-primary-foreground shadow-soft transition active:scale-[0.98] disabled:bg-secondary disabled:text-muted-foreground disabled:shadow-none disabled:active:scale-100";
+
+/** Secondary action: an outlined pill that stays in the background. */
+export const quietButton =
+  "inline-flex h-12 items-center justify-center rounded-full border bg-card px-7 text-sm font-medium text-foreground/90 transition active:scale-[0.98] disabled:opacity-50";
+
+export const iconButton =
+  "inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-card text-foreground/75 transition active:bg-secondary";

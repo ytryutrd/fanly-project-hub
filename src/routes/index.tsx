@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Monogram } from "@/components/Monogram";
 import { LangToggle, Screen, Wordmark, primaryButton } from "@/components/Screen";
+import { getArtist } from "@/lib/artists";
 import { useFanly } from "@/lib/fanly-store";
-import { useT, type Strings } from "@/lib/i18n";
+import { useT } from "@/lib/i18n";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -19,16 +21,20 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+/** The portraits the home screen leads with. */
+const HERO_IDS = ["nancy", "elissa", "sherine"] as const;
+
 function Index() {
   const { chats } = useFanly();
   const { t } = useT();
   const hasChats = chats.some((c) => !c.blocked);
+  const [side1, center, side2] = HERO_IDS.map((id) => getArtist(id));
 
   return (
     <Screen className="px-7 pt-safe pb-safe">
       <header className="flex items-center justify-between">
         <Wordmark />
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-4">
           {hasChats ? (
             <Link to="/chats" className="py-2 text-sm text-muted-foreground">
               {t.chats}
@@ -39,8 +45,29 @@ function Index() {
       </header>
 
       <main className="flex flex-1 flex-col items-center justify-center text-center">
-        <MatchMark t={t} />
-        <h1 className="mt-10 max-w-[16rem] font-display text-[1.375rem] font-medium leading-relaxed">
+        {/* One artist in the middle, a fan on each side. */}
+        <div role="img" aria-label={t.matchLabel} className="relative flex size-64 items-center justify-center">
+          <span className="absolute inset-0 rounded-full border border-border/60" />
+          <span className="absolute inset-9 rounded-full border border-border" />
+          {side1 ? (
+            <Monogram artist={side1} className="-me-6 size-20 text-2xl opacity-70" />
+          ) : null}
+          {center ? (
+            <Monogram
+              artist={center}
+              priority
+              className="z-10 size-32 text-5xl shadow-soft ring-[6px] ring-background"
+            />
+          ) : null}
+          {side2 ? (
+            <Monogram artist={side2} className="-ms-6 size-20 text-2xl opacity-70" />
+          ) : null}
+        </div>
+
+        <p className="mt-10 rounded-full bg-card px-3.5 py-1.5 text-xs text-muted-foreground">
+          {t.homeEyebrow}
+        </p>
+        <h1 className="mt-5 max-w-[17rem] font-display text-[1.625rem] font-medium leading-[1.6] tracking-tight">
           {t.homeTagline}
         </h1>
       </main>
@@ -51,37 +78,5 @@ function Index() {
         </Link>
       </div>
     </Screen>
-  );
-}
-
-/** Two fans, one shared artist: the idea of Fanly as a small diagram. */
-function MatchMark({ t }: { t: Strings }) {
-  // "You" sits on the side reading starts from.
-  const youX = t.dir === "rtl" ? 232 : 68;
-  const otherX = t.dir === "rtl" ? 68 : 232;
-  return (
-    <svg viewBox="0 0 300 172" className="w-full max-w-[17.5rem]" role="img" aria-label={t.matchLabel}>
-      <defs>
-        <clipPath id="match-overlap">
-          <circle cx="190" cy="86" r="80" />
-        </clipPath>
-      </defs>
-      <circle cx="110" cy="86" r="80" className="fill-card" />
-      <circle cx="190" cy="86" r="80" className="fill-card" />
-      <circle cx="110" cy="86" r="80" clipPath="url(#match-overlap)" className="fill-rose-soft" />
-      <circle cx="110" cy="86" r="80" fill="none" strokeWidth="1" className="stroke-foreground/25" />
-      <circle cx="190" cy="86" r="80" fill="none" strokeWidth="1" className="stroke-foreground/25" />
-      <g textAnchor="middle" className="font-sans" fontSize="13">
-        <text x={youX} y="91" className="fill-muted-foreground">
-          {t.you}
-        </text>
-        <text x={otherX} y="91" className="fill-muted-foreground">
-          {t.otherFan}
-        </text>
-        <text x="150" y="91" fontSize="12.5" fontWeight="500" className="fill-foreground">
-          {t.sharedArtist}
-        </text>
-      </g>
-    </svg>
   );
 }

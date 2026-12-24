@@ -35,10 +35,10 @@ function Pick() {
       </header>
 
       <main className="flex-1 px-6 pb-36 pt-8">
-        <h1 className="font-display text-[1.625rem] font-medium leading-snug">{t.pickTitle}</h1>
-        <p className="mt-1 text-sm text-muted-foreground">{t.pickHint}</p>
+        <h1 className="font-display text-[1.75rem] font-medium leading-snug tracking-tight">{t.pickTitle}</h1>
+        <p className="mt-1.5 text-sm text-muted-foreground">{t.pickHint}</p>
 
-        <div role="radiogroup" aria-label={t.favoriteLabel} className="mt-7 grid grid-cols-3 gap-x-3 gap-y-6">
+        <div role="radiogroup" aria-label={t.favoriteLabel} className="mt-7 grid grid-cols-2 gap-3">
           {ARTISTS.map((artist) => {
             const selected = favorite === artist.id;
             return (
@@ -48,38 +48,30 @@ function Pick() {
                 role="radio"
                 aria-checked={selected}
                 onClick={() => chooseFavorite(artist.id)}
-                className="group flex flex-col items-center gap-2.5 outline-hidden"
+                className={cn(
+                  "relative overflow-hidden rounded-[1.75rem] outline-hidden ring-1 ring-border transition focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98]",
+                  selected && "ring-2 ring-primary",
+                  favorite && !selected && "opacity-60",
+                )}
               >
-                <span
-                  className={cn(
-                    "relative rounded-full p-1 ring-1 ring-transparent transition group-focus-visible:ring-ring",
-                    selected && "ring-primary",
-                  )}
-                >
-                  <Monogram artist={artist} className="size-[4.5rem] text-2xl" />
-                  {selected ? (
-                    <span className="absolute -bottom-0.5 -end-0.5 flex size-6 items-center justify-center rounded-full bg-primary text-primary-foreground ring-2 ring-background">
-                      <Check className="size-3.5" strokeWidth={2.5} />
-                    </span>
-                  ) : null}
-                </span>
-                <span
-                  className={cn(
-                    "text-center text-[0.8125rem] leading-tight text-muted-foreground",
-                    selected && "font-medium text-foreground",
-                  )}
-                >
+                <Monogram artist={artist} className="flex aspect-square w-full rounded-none text-5xl" />
+                <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-background/95 via-background/55 to-transparent px-3.5 pb-3 pt-12 text-start text-sm font-medium">
                   {artistName(artist, lang)}
                 </span>
+                {selected ? (
+                  <span className="absolute end-2.5 top-2.5 flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                    <Check className="size-4" strokeWidth={2.5} />
+                  </span>
+                ) : null}
               </button>
             );
           })}
         </div>
 
         {favorite ? (
-          <section className="mt-10 border-t pt-7">
-            <div className="flex items-baseline justify-between">
-              <h2 className="font-display text-lg font-medium">{t.otherArtists}</h2>
+          <section className="mt-8 rounded-3xl bg-card p-5">
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 className="font-display text-base font-medium">{t.otherArtists}</h2>
               <span className="text-xs text-muted-foreground">
                 {t.optionalCount(extras.length, MAX_EXTRAS)}
               </span>
@@ -95,10 +87,11 @@ function Pick() {
                     disabled={!on && extrasFull}
                     onClick={() => toggleExtraArtist(artist.id)}
                     className={cn(
-                      "h-10 rounded-full border bg-card px-4 text-sm text-foreground/80 transition disabled:opacity-35",
-                      on && "border-primary bg-primary text-primary-foreground",
+                      "inline-flex h-10 items-center gap-2 rounded-full border py-1 ps-1 pe-3.5 text-sm text-foreground/80 transition disabled:opacity-35",
+                      on && "border-primary bg-tint text-foreground",
                     )}
                   >
+                    <Monogram artist={artist} className="size-8 text-xs" />
                     {artistName(artist, lang)}
                   </button>
                 );

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Share } from "lucide-react";
 import { Monogram } from "@/components/Monogram";
-import { LangToggle, Screen, Wordmark, primaryButton } from "@/components/Screen";
+import { LangToggle, Screen, Wordmark, iconButton, primaryButton } from "@/components/Screen";
 import { getArtist } from "@/lib/artists";
 import { useFanly } from "@/lib/fanly-store";
 import { artistName, fanAlias, useT } from "@/lib/i18n";
@@ -32,29 +32,29 @@ function Chats() {
     <Screen>
       <header className="flex items-center justify-between px-6 pt-safe">
         <Wordmark />
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <LangToggle />
           <Link
             to="/share"
             aria-label={t.shareCard}
-            className="inline-flex size-10 items-center justify-center rounded-full text-foreground/70 transition active:bg-muted"
+            className={iconButton}
           >
-            <Share className="size-5" strokeWidth={1.75} />
+            <Share className="size-[1.125rem]" strokeWidth={1.75} />
           </Link>
         </div>
       </header>
 
       <main className="flex-1 px-6 pb-36 pt-8">
-        <h1 className="font-display text-[1.625rem] font-medium leading-snug">{t.chats}</h1>
+        <h1 className="font-display text-[1.75rem] font-medium leading-snug tracking-tight">{t.chats}</h1>
 
         {ready && visible.length === 0 ? (
-          <p className="mt-16 text-center text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-6 rounded-3xl border border-dashed px-6 py-14 text-center text-sm leading-loose text-muted-foreground">
             {t.noChats1}
             <br />
             {t.noChats2}
           </p>
         ) : (
-          <ul className="mt-5 divide-y">
+          <ul className="mt-6 flex flex-col gap-2.5">
             {visible.map((chat) => {
               const artist = getArtist(chat.artistId);
               if (!artist) return null;
@@ -64,13 +64,13 @@ function Chats() {
                   <Link
                     to="/chat/$chatId"
                     params={{ chatId: chat.id }}
-                    className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3.5 py-4 transition active:opacity-60"
+                    className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3.5 rounded-3xl bg-card p-3.5 transition active:scale-[0.99] active:bg-secondary"
                   >
                     <Monogram artist={artist} className="size-12 text-lg" />
                     <span className="min-w-0">
                       <span className="flex items-center gap-2">
                         <span className="truncate text-[0.9375rem] font-medium">{fanAlias(chat.alias, t)}</span>
-                        <span className="shrink-0 rounded-full bg-rose-soft px-2 py-0.5 text-[0.6875rem] text-foreground/75">
+                        <span className="shrink-0 rounded-full bg-tint px-2 py-0.5 text-[0.6875rem] text-foreground/80">
                           {artistName(artist, lang)}
                         </span>
                       </span>
@@ -78,7 +78,7 @@ function Chats() {
                         {last ? (last.from === "me" ? t.youPrefix(last.text) : last.text) : t.noMessages}
                       </span>
                     </span>
-                    <span dir="ltr" className="self-start pt-1 text-xs tabular-nums text-muted-foreground">
+                    <span dir="ltr" className="self-start pe-1 pt-1.5 text-xs tabular-nums text-muted-foreground">
                       {timeFormat.format(last?.at ?? chat.createdAt)}
                     </span>
                   </Link>

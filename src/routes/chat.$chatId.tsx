@@ -3,7 +3,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowUp, Ban, ChevronRight, Flag } from "lucide-react";
 import { toast } from "sonner";
 import { Monogram } from "@/components/Monogram";
-import { Screen, primaryButton } from "@/components/Screen";
+import { Screen, iconButton, primaryButton } from "@/components/Screen";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -34,9 +34,6 @@ export const Route = createFileRoute("/chat/$chatId")({
   }),
   component: ChatScreen,
 });
-
-const iconButton =
-  "inline-flex size-10 items-center justify-center rounded-full text-foreground/70 transition active:bg-muted";
 
 function ChatScreen() {
   const { chatId } = Route.useParams();
@@ -80,11 +77,11 @@ function ChatScreen() {
 
   return (
     <Screen className="h-dvh">
-      <header className="flex items-center gap-1 border-b bg-background/85 px-2 pb-2.5 pt-safe backdrop-blur-md">
+      <header className="flex items-center gap-1.5 border-b border-border/60 bg-background/80 px-3 pb-3 pt-safe backdrop-blur-md">
         <Link to="/chats" aria-label={t.backToChats} className={iconButton}>
           <ChevronRight className="size-6 ltr:rotate-180" strokeWidth={1.75} />
         </Link>
-        <Monogram artist={artist} className="size-9 text-base" />
+        <Monogram artist={artist} className="size-10 text-base" />
         <div className="min-w-0 flex-1 ps-1.5">
           <p className="truncate text-[0.9375rem] font-medium leading-tight">{alias}</p>
           <p className="truncate text-xs text-muted-foreground">{t.fanOf(name)}</p>
@@ -96,7 +93,7 @@ function ChatScreen() {
               <Flag className="size-[1.125rem]" strokeWidth={1.75} />
             </button>
           </AlertDialogTrigger>
-          <AlertDialogContent className="max-w-[22rem] rounded-3xl">
+          <AlertDialogContent className="max-w-[22rem] rounded-3xl border-border bg-card">
             <AlertDialogHeader>
               <AlertDialogTitle className="font-display text-lg font-medium">
                 {t.reportTitle(alias)}
@@ -106,7 +103,7 @@ function ChatScreen() {
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel className="h-11 rounded-full">{t.cancel}</AlertDialogCancel>
+              <AlertDialogCancel className="h-11 rounded-full border-border bg-transparent">{t.cancel}</AlertDialogCancel>
               <AlertDialogAction
                 className="h-11 rounded-full"
                 disabled={chat.reported}
@@ -127,7 +124,7 @@ function ChatScreen() {
               <Ban className="size-[1.125rem]" strokeWidth={1.75} />
             </button>
           </AlertDialogTrigger>
-          <AlertDialogContent className="max-w-[22rem] rounded-3xl">
+          <AlertDialogContent className="max-w-[22rem] rounded-3xl border-border bg-card">
             <AlertDialogHeader>
               <AlertDialogTitle className="font-display text-lg font-medium">
                 {t.blockTitle(alias)}
@@ -137,7 +134,7 @@ function ChatScreen() {
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel className="h-11 rounded-full">{t.cancel}</AlertDialogCancel>
+              <AlertDialogCancel className="h-11 rounded-full border-border bg-transparent">{t.cancel}</AlertDialogCancel>
               <AlertDialogAction
                 className="h-11 rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90"
                 onClick={() => {
@@ -155,13 +152,13 @@ function ChatScreen() {
 
       <main className="flex-1 overflow-y-auto overscroll-contain px-4 py-5">
         <div className="mb-6 flex justify-center">
-          <span className="inline-flex items-center gap-2 rounded-full border bg-card py-1.5 ps-1.5 pe-4 text-[0.8125rem] text-foreground/80 shadow-soft">
+          <span className="inline-flex items-center gap-2 rounded-full bg-tint/60 py-1.5 ps-1.5 pe-4 text-[0.8125rem] text-foreground/85">
             <Monogram artist={artist} className="size-6 text-xs" />
             {t.bothLove(name)}
           </span>
         </div>
 
-        <ol className="flex flex-col gap-1.5">
+        <ol className="flex flex-col gap-2">
           {chat.messages.map((m) => (
             <li key={m.id} className={cn("flex", m.from === "me" ? "rtl:justify-start ltr:justify-end" : "rtl:justify-end ltr:justify-start")}>
               <p
@@ -169,7 +166,7 @@ function ChatScreen() {
                   "max-w-[78%] whitespace-pre-wrap break-words rounded-[1.375rem] px-4 py-2.5 text-[0.9375rem] leading-relaxed",
                   m.from === "me"
                     ? "rounded-br-md bg-primary text-primary-foreground"
-                    : "rounded-bl-md border bg-card",
+                    : "rounded-bl-md bg-card",
                 )}
               >
                 {m.text}
@@ -178,7 +175,7 @@ function ChatScreen() {
           ))}
           {isTyping ? (
             <li className="flex rtl:justify-end ltr:justify-start" aria-label={t.typing}>
-              <span className="flex items-center gap-1 rounded-[1.375rem] rounded-bl-md border bg-card px-4 py-3.5">
+              <span className="flex items-center gap-1 rounded-[1.375rem] rounded-bl-md bg-card px-4 py-3.5">
                 <span className="animate-dot size-1.5 rounded-full bg-muted-foreground" />
                 <span className="animate-dot size-1.5 rounded-full bg-muted-foreground [animation-delay:0.2s]" />
                 <span className="animate-dot size-1.5 rounded-full bg-muted-foreground [animation-delay:0.4s]" />
@@ -189,7 +186,7 @@ function ChatScreen() {
         <div ref={endRef} />
       </main>
 
-      <form onSubmit={submit} className="flex items-center gap-2 border-t bg-background px-3 pt-2.5 pb-safe">
+      <form onSubmit={submit} className="flex items-center gap-2 border-t border-border/60 bg-background px-3 pt-3 pb-safe">
         <input
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
@@ -197,7 +194,7 @@ function ChatScreen() {
           placeholder={t.writeMessage}
           autoComplete="off"
           enterKeyHint="send"
-          className="h-12 min-w-0 flex-1 rounded-full border bg-card px-5 text-base outline-hidden placeholder:text-muted-foreground focus-visible:border-ring"
+          className="h-12 min-w-0 flex-1 rounded-full border border-transparent bg-card px-5 text-base outline-hidden transition placeholder:text-muted-foreground focus-visible:border-ring"
         />
         <button
           type="submit"

@@ -13,9 +13,7 @@ const ar = {
   start: "ابدأ",
   chats: "الدردشات",
   matchLabel: "أنت ومعجب آخر تحبّان الفنانة نفسها",
-  you: "أنت",
-  otherFan: "معجب آخر",
-  sharedArtist: "فنانتكما",
+  homeEyebrow: "دردشة المعجبين",
 
   pickTitle: "من فنانتك؟",
   pickHint: "اختر فنانتك المفضلة.",
@@ -105,9 +103,7 @@ const en: Strings = {
   start: "Start",
   chats: "Chats",
   matchLabel: "You and another fan love the same artist",
-  you: "You",
-  otherFan: "Another fan",
-  sharedArtist: "Your artist",
+  homeEyebrow: "Fan chat",
 
   pickTitle: "Who is your artist?",
   pickHint: "Pick your favorite artist.",
