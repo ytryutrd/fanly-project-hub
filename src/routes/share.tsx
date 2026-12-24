@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import { Screen, primaryButton } from "@/components/Screen";
+import { artistPhoto } from "@/lib/artist-photos";
 import { getArtist, type Artist } from "@/lib/artists";
 import { deliverFile } from "@/lib/deliver-file";
 import { useFanly } from "@/lib/fanly-store";
@@ -20,6 +21,17 @@ export const Route = createFileRoute("/share")({
   }),
   component: ShareCard,
 });
+
+/** The artist's portrait, or null when she has none or it fails to load (the card then shows her letter). */
+function loadImage(src: string | undefined): Promise<HTMLImageElement | null> {
+  if (!src) return Promise.resolve(null);
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
 
 /** Twitter's 16:9 image size. */
 const W = 1200;
@@ -68,12 +80,22 @@ async function drawCard(
   ctx.beginPath();
   ctx.arc(cx, cy, 160, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = `oklch(0.4 0.07 ${hue})`;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.font = `300 150px ${display}`;
   const name = artist ? artistName(artist, lang) : null;
-  ctx.fillText(name ? name.charAt(0) : "F", cx, cy + 8);
+  const photo = artist ? await loadImage(artistPhoto(artist.id)) : null;
+  if (photo) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, 160, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.drawImage(photo, cx - 160, cy - 160, 320, 320);
+    ctx.restore();
+  } else {
+    ctx.fillStyle = `oklch(0.4 0.07 ${hue})`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = `300 150px ${display}`;
+    ctx.fillText(name ? name.charAt(0) : "F", cx, cy + 8);
+  }
 
   // Text
   const rtl = t.dir === "rtl";
