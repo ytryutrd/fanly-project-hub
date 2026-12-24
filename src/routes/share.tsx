@@ -47,13 +47,13 @@ async function drawCard(
   if (!ctx) return;
   const css = getComputedStyle(document.documentElement);
   const token = (name: string) => css.getPropertyValue(name).trim();
-  const display = '"Alexandria", sans-serif';
-  const sans = '"IBM Plex Sans Arabic", sans-serif';
+  const display = '"Almarai", sans-serif';
+  const sans = display;
   await Promise.all([
-    document.fonts.load(`500 100px ${display}`, t.cardFanOf),
+    document.fonts.load(`700 100px ${display}`, t.cardFanOf),
     document.fonts.load(`300 100px ${display}`, t.cardFanOf),
     document.fonts.load(`400 30px ${sans}`, t.cardFanOf),
-    document.fonts.load(`600 60px ${display}`, "Fanly"),
+    document.fonts.load(`700 60px ${display}`, "Fanly"),
   ]);
 
   ctx.fillStyle = token("--background");
@@ -106,11 +106,11 @@ async function drawCard(
 
   ctx.fillStyle = token("--foreground");
   const title = name ?? "Fanly";
-  let size = 120;
-  ctx.font = `500 ${size}px ${display}`;
+  let size = 104;
+  ctx.font = `700 ${size}px ${display}`;
   while (ctx.measureText(title).width > 560 && size > 60) {
     size -= 6;
-    ctx.font = `500 ${size}px ${display}`;
+    ctx.font = `700 ${size}px ${display}`;
   }
   ctx.fillText(title, edge, 356);
 
@@ -125,7 +125,7 @@ async function drawCard(
   ctx.direction = "ltr";
   ctx.textAlign = "left";
   ctx.fillStyle = token("--foreground");
-  ctx.font = `600 40px ${display}`;
+  ctx.font = `700 40px ${display}`;
   ctx.fillText("Fanly", 96, H - 64);
 }
 
@@ -163,7 +163,7 @@ function ShareCard() {
       </header>
 
       <main className="flex-1 px-6 pt-6">
-        <h1 className="font-display text-[1.75rem] font-medium leading-snug tracking-tight">{t.shareCard}</h1>
+        <h1 className="font-display text-[1.375rem] font-bold leading-snug">{t.shareCard}</h1>
         <p className="mt-1 text-sm text-muted-foreground">{t.shareHint}</p>
 
         <canvas

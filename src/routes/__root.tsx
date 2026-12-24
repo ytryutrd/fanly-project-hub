@@ -23,8 +23,8 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="font-display text-7xl font-light text-foreground/40">404</h1>
-        <h2 className="mt-4 font-display text-xl font-medium text-foreground">{t.notFoundTitle}</h2>
+        <h1 className="font-display text-5xl font-light text-foreground/40">404</h1>
+        <h2 className="mt-4 font-display text-lg font-bold text-foreground">{t.notFoundTitle}</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           {t.notFoundBody}
         </p>
@@ -102,7 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap",
       },
       {
         rel: "stylesheet",

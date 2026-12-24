@@ -45,7 +45,7 @@ function Chats() {
       </header>
 
       <main className="flex-1 px-6 pb-36 pt-8">
-        <h1 className="font-display text-[1.75rem] font-medium leading-snug tracking-tight">{t.chats}</h1>
+        <h1 className="font-display text-[1.375rem] font-bold leading-snug">{t.chats}</h1>
 
         {ready && visible.length === 0 ? (
           <p className="mt-6 rounded-3xl border border-dashed px-6 py-14 text-center text-sm leading-loose text-muted-foreground">

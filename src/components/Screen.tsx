@@ -18,7 +18,7 @@ export function Wordmark({ className }: { className?: string }) {
       to="/"
       dir="ltr"
       className={cn(
-        "inline-flex items-center gap-2 font-display text-lg font-semibold tracking-tight text-foreground",
+        "inline-flex items-center gap-2 font-display text-base font-bold tracking-tight text-foreground",
         className,
       )}
     >

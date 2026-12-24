@@ -35,7 +35,7 @@ function Pick() {
       </header>
 
       <main className="flex-1 px-6 pb-36 pt-8">
-        <h1 className="font-display text-[1.75rem] font-medium leading-snug tracking-tight">{t.pickTitle}</h1>
+        <h1 className="font-display text-[1.375rem] font-bold leading-snug">{t.pickTitle}</h1>
         <p className="mt-1.5 text-sm text-muted-foreground">{t.pickHint}</p>
 
         <div role="radiogroup" aria-label={t.favoriteLabel} className="mt-7 grid grid-cols-2 gap-3">
@@ -71,7 +71,7 @@ function Pick() {
         {favorite ? (
           <section className="mt-8 rounded-3xl bg-card p-5">
             <div className="flex items-baseline justify-between gap-3">
-              <h2 className="font-display text-base font-medium">{t.otherArtists}</h2>
+              <h2 className="font-display text-base font-bold">{t.otherArtists}</h2>
               <span className="text-xs text-muted-foreground">
                 {t.optionalCount(extras.length, MAX_EXTRAS)}
               </span>

@@ -57,7 +57,7 @@ function ChatScreen() {
   if (!chat || !artist) {
     return (
       <Screen className="items-center justify-center gap-6 px-7 text-center">
-        <p className="font-display text-xl font-medium">{t.chatMissing}</p>
+        <p className="font-display text-lg font-bold">{t.chatMissing}</p>
         <Link to="/chats" className={primaryButton}>
           {t.chats}
         </Link>
@@ -95,7 +95,7 @@ function ChatScreen() {
           </AlertDialogTrigger>
           <AlertDialogContent className="max-w-[22rem] rounded-3xl border-border bg-card">
             <AlertDialogHeader>
-              <AlertDialogTitle className="font-display text-lg font-medium">
+              <AlertDialogTitle className="font-display text-base font-bold">
                 {t.reportTitle(alias)}
               </AlertDialogTitle>
               <AlertDialogDescription>
@@ -126,7 +126,7 @@ function ChatScreen() {
           </AlertDialogTrigger>
           <AlertDialogContent className="max-w-[22rem] rounded-3xl border-border bg-card">
             <AlertDialogHeader>
-              <AlertDialogTitle className="font-display text-lg font-medium">
+              <AlertDialogTitle className="font-display text-base font-bold">
                 {t.blockTitle(alias)}
               </AlertDialogTitle>
               <AlertDialogDescription>

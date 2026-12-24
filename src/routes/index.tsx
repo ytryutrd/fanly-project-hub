@@ -67,7 +67,7 @@ function Index() {
         <p className="mt-10 rounded-full bg-card px-3.5 py-1.5 text-xs text-muted-foreground">
           {t.homeEyebrow}
         </p>
-        <h1 className="mt-5 max-w-[17rem] font-display text-[1.625rem] font-medium leading-[1.6] tracking-tight">
+        <h1 className="mt-5 max-w-[17rem] font-display text-[1.3125rem] font-bold leading-[1.7]">
           {t.homeTagline}
         </h1>
       </main>

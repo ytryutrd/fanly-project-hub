@@ -90,7 +90,7 @@ function Waiting() {
             dir="ltr"
             role="timer"
             aria-label={t.waitingTime}
-            className="mt-4 font-display text-[2.75rem] font-light tabular-nums tracking-tight text-foreground/90"
+            className="mt-4 font-display text-[2rem] font-light tabular-nums tracking-tight text-foreground/90"
           >
             {mm}:{ss}
           </p>
