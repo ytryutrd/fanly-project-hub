@@ -32,6 +32,11 @@
  */
 
 @theme inline {
+  --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Alexandria", "IBM Plex Sans Arabic", sans-serif;
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
+  --shadow-soft: var(--shadow-soft);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -75,26 +80,29 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --radius: 1rem;
+  --background: oklch(0.972 0.008 85);
+  --foreground: oklch(0.24 0.02 330);
+  --card: oklch(0.992 0.004 85);
+  --card-foreground: oklch(0.24 0.02 330);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --primary: oklch(0.27 0.03 335);
+  --primary-foreground: oklch(0.972 0.008 85);
+  --secondary: oklch(0.945 0.011 82);
+  --secondary-foreground: oklch(0.27 0.03 335);
+  --muted: oklch(0.945 0.011 82);
+  --muted-foreground: oklch(0.52 0.02 330);
+  --accent: oklch(0.945 0.011 82);
+  --accent-foreground: oklch(0.27 0.03 335);
+  --rose: oklch(0.6 0.085 18);
+  --rose-soft: oklch(0.93 0.03 20);
+  --destructive: oklch(0.52 0.16 25);
+  --destructive-foreground: oklch(0.984 0.003 85);
+  --border: oklch(0.9 0.012 82);
+  --input: oklch(0.9 0.012 82);
+  --ring: oklch(0.6 0.085 18);
+  --shadow-soft: 0 1px 2px oklch(0.27 0.03 335 / 4%), 0 12px 32px -16px oklch(0.27 0.03 335 / 18%);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -149,10 +157,82 @@
 @layer base {
   * {
     border-color: var(--color-border);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    height: 100%;
+    background-color: var(--color-background);
   }
 
   body {
+    min-height: 100%;
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
+}
+
+/* Artist monogram: tint comes from the --h hue set inline per artist. */
+@utility monogram {
+  background-color: oklch(0.93 0.03 var(--h, 20));
+  color: oklch(0.4 0.07 var(--h, 20));
+}
+
+/* Soft page glow used behind the home and waiting screens. */
+@utility glow {
+  background-image: radial-gradient(
+    120% 60% at 50% 0%,
+    color-mix(in oklab, var(--rose-soft) 70%, transparent),
+    transparent 70%
+  );
+}
+
+@utility pt-safe {
+  padding-top: max(env(safe-area-inset-top), 0.75rem);
+}
+
+@utility pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 1rem);
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@utility animate-ripple {
+  animation: ripple 3.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: 0.25;
+  }
+}
+
+@keyframes dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+@utility animate-dot {
+  animation: dot 1.2s ease-in-out infinite;
+}
+
+/* Hidden for a moment while a saved English choice is applied (see __root.tsx). */
+html.lang-pending body {
+  visibility: hidden;
 }
